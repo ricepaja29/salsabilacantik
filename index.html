@@ -1,34 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="img/flowers.png" type="image/x-icon">
-    <title>Flowers 4 U</title>
+    <link rel="icon" href="https://em-content.zobj.net/source/microsoft-teams/363/cherry-blossom_1f338.png" type="image/x-icon">
+    <title>Ucapan Spesial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /*
+          Kode Asli Bunga oleh: https://codepen.io/mdusmanansari/pen/BamepLe
+          Dikombinasikan dan ditingkatkan oleh Gemini.
+          Dibuat responsif untuk semua perangkat.
+        */
+
+        /* === GLOBAL & RESPONSIVE SETUP === */
+        :root {
+            --bg-color: #0c002b;
+            --flower1-color: #ff4081; /* Pink */
+            --flower2-color: #a723e0; /* Ungu */
+            --flower3-color: #ff8a00; /* Oranye */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0c002b, #1f005c, #3a0060, #67005f);
+            background-size: 400% 400%;
+            animation: animate-bg 15s ease infinite;
+            height: 100vh;
+            color: white;
+        }
+
+        @keyframes animate-bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* === INDEX.HTML STYLES === */
+        #greeting-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .greetings {
+            font-family: 'Pacifico', cursive;
+            font-weight: 500;
+            margin-bottom: 20px;
+            /* Ukuran font responsif dengan clamp() */
+            /* min, ideal, max */
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            line-height: 1.2;
+        }
+
+        .greetings > div {
+            display: inline-block;
+        }
+
+        .greetings > div > span {
+            display: inline-block;
+            opacity: 0;
+            animation: glow-in 0.8s forwards;
+        }
+
+        @keyframes glow-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+                text-shadow: 0 0 5px #fff;
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+                text-shadow: 0 0 20px #ff8a00, 0 0 30px #ff4081;
+            }
+        }
+                
+        /* Delay animasi untuk setiap huruf */
+        .greetings span:nth-child(1) { animation-delay: 0.2s; }
+        .greetings span:nth-child(2) { animation-delay: 0.3s; }
+        .greetings span:nth-child(3) { animation-delay: 0.4s; }
+        .greetings span:nth-child(4) { animation-delay: 0.5s; }
+        .greetings span:nth-child(5) { animation-delay: 0.6s; }
+        .greetings span:nth-child(6) { animation-delay: 0.7s; }
+        .greetings span:nth-child(7) { animation-delay: 0.9s; }
+        .greetings span:nth-child(8) { animation-delay: 1.0s; }
+        .greetings span:nth-child(9) { animation-delay: 1.1s; }
+        .greetings span:nth-child(10) { animation-delay: 1.2s; }
+        .greetings span:nth-child(11) { animation-delay: 1.3s; }
+        .greetings span:nth-child(12) { animation-delay: 1.4s; }
+        .greetings span:nth-child(13) { animation-delay: 1.5s; }
+        .greetings span:nth-child(14) { animation-delay: 1.6s; }
+        .greetings span:nth-child(15) { animation-delay: 1.7s; }
+        .greetings span:nth-child(16) { animation-delay: 1.8s; }
+        .greetings span:nth-child(17) { animation-delay: 2.0s; }
+        .greetings span:nth-child(18) { animation-delay: 2.1s; }
+        .greetings span:nth-child(19) { animation-delay: 2.2s; }
+        .greetings span:nth-child(20) { animation-delay: 2.3s; }
+        .greetings span:nth-child(21) { animation-delay: 2.4s; }
+
+        .description {
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+            opacity: 0;
+            animation: fade-in 1s 3s forwards;
+            font-size: clamp(1.2rem, 4vw, 1.7rem);
+        }
+
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+
+        .button button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff4081, #a723e0);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: fade-in 1s 3.5s forwards;
+        }
+
+        .button button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 64, 129, 0.5);
+        }
+
+        .button a {
+            text-decoration: none;
+            color: white;
+            font-family: 'Pacifico', cursive;
+        }
+    </style>
 </head>
 <body>
-    <div class="greetings">
-    <!-- silahkan menambah kata sesuai keinginan dengan <span>text...</span -->
-        <span>A</span>
-        <span>L</span>
-        <span>O</span>
-        <span>L</span>
-        <span>A</span>
-        <span>U</span>
-        <span>R</span>
-        <span>A</span>
-
-    </div>
-    <div class="description">
-        <span>Aku ada sesuatu buat kamu</span>
-    </div>
-    <div class="button">
-        <button>
-            <a href="flower.html">Di klik ya</a>
-        </button>
-        
+    <div id="greeting-container">
+        <div class="greetings">
+            <div>
+                <span>H</span><span>a</span><span>l</span><span>l</span><span>o</span>
+                <span> </span>
+                <span>S</span><span>a</span><span>l</span><span>s</span><span>a</span><span>b</span><span>i</span><span>l</span><span>a</span>
+                <!-- <span> </span>
+                <span>M</span><span>a</span><span>n</span><span>i</span><span>s</span> -->
+            </div>
+        </div>
+        <div class="description">
+            <p>Aku ada sesuatu buat kamu</p>
+        </div>
+        <div class="button">
+            <button>
+                <a href="flower.html">Di klik ya</a>
+            </button>
+        </div>
     </div>
 </body>
 </html>
